@@ -1,0 +1,49 @@
+references:
+  - id: person_reference
+    type: image
+    role: "adult model visual direction only"
+    allowed_to_copy:
+      - hairstyle direction
+      - makeup direction
+      - expression mood
+      - posture mood
+    do_not_copy:
+      - real identity
+      - private metadata
+      - watermark
+      - brand logo
+    risk_handling: "if privacy detection is likely, crop face out or convert to textual character description"
+
+  - id: product_reference
+    type: image
+    role: "garment structure and material lock"
+    priority: highest
+    allowed_to_copy:
+      - category
+      - color
+      - material
+      - neckline
+      - strap_or_sleeve
+      - waistline
+      - hem
+      - pattern_or_hardware
+    do_not_copy:
+      - model identity from product photo
+      - brand logo
+      - watermarks
+
+  - id: motion_reference
+    type: video_or_frames
+    role: "shot rhythm, framing, and camera movement only"
+    allowed_to_copy:
+      - shot order
+      - framing
+      - camera direction
+      - motion rhythm
+    do_not_copy:
+      - person identity
+      - subtitle
+      - music
+      - brand campaign
+      - copyrighted scene details
+

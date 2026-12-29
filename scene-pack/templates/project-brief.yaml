@@ -1,0 +1,26 @@
+project:
+  name: "womenswear-tryon-video-case"
+  objective: "turn ecommerce outfit/product references into a reusable multi-shot AI video workflow"
+  target_ratio: "9:16"
+  target_duration_sec: 15
+  market_language: ""
+
+inputs:
+  product_images: []
+  person_references: []
+  motion_references: []
+  audio_references: []
+
+policy:
+  deidentify_before_publish: true
+  no_api_keys_in_files: true
+  no_private_local_paths_in_public_outputs: true
+  no_unlicensed_real_person_assets_in_package: true
+  no_platform_evasion_claims: true
+
+outputs:
+  shot_prompts_dir: "prompts"
+  review_dir: "reviews"
+  media_dir: "media"
+  cost_dir: "cost"
+

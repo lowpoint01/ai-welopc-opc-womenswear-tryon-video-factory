@@ -1,0 +1,60 @@
+{
+  "name": "@ai-welopc/opc-womenswear-tryon-video-factory",
+  "version": "0.1.0",
+  "description": "WelOPC sanitized womenswear try-on ecommerce video scene pack for outfit deconstruction, reference-fused multi-shot prompting, review, audio layering, and cost control.",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./manifest": "./scene-pack/package_manifest.json"
+  },
+  "bin": {
+    "opc-womenswear-tryon-video-factory": "bin/opc-womenswear-tryon-video-factory.js",
+    "welopc-womenswear-tryon-video-factory": "bin/opc-womenswear-tryon-video-factory.js"
+  },
+  "files": [
+    "index.js",
+    "bin/",
+    "scene-pack/",
+    "skill/",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "welopc",
+    "opc",
+    "scene-pack",
+    "agent",
+    "ai-video",
+    "womenswear",
+    "fashion-video",
+    "ecommerce-video",
+    "try-on",
+    "storyboard",
+    "seedance",
+    "tts",
+    "cost-control"
+  ],
+  "author": "WelOPC",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "scripts": {
+    "smoke": "node ./bin/opc-womenswear-tryon-video-factory.js --json",
+    "cost:sample": "node ./bin/opc-womenswear-tryon-video-factory.js cost --clips 5 --duration 4 --width 720 --height 1280 --fps 24 --price-rmb-per-mtoken 46",
+    "audit:sample": "node ./bin/opc-womenswear-tryon-video-factory.js audit ./scene-pack",
+    "pack:dry": "npm pack --dry-run",
+    "publish:dry": "npm publish --access public --dry-run"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lowpoint01/ai-welopc-opc-womenswear-tryon-video-factory.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lowpoint01/ai-welopc-opc-womenswear-tryon-video-factory/issues"
+  }
+}

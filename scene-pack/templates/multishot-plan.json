@@ -1,0 +1,57 @@
+{
+  "project": "womenswear-tryon-video-case",
+  "ratio": "9:16",
+  "resolution": "720p",
+  "model_duration_sec": 4,
+  "target_trim_sec": 3,
+  "generate_audio": false,
+  "shots": [
+    {
+      "id": "shot_01",
+      "task": "full outfit hook",
+      "framing": "full body to medium full body",
+      "action": "walk forward or reveal outfit",
+      "camera": "stable push-in",
+      "consistency": "category, color, full silhouette"
+    },
+    {
+      "id": "shot_02",
+      "task": "front fit",
+      "framing": "chest to waist",
+      "action": "adjust neckline, strap, or hem once",
+      "camera": "gentle push-in",
+      "consistency": "neckline, strap or sleeve, front fit"
+    },
+    {
+      "id": "shot_03",
+      "task": "fabric or waist detail",
+      "framing": "close-up",
+      "action": "touch fabric or show waist detail once",
+      "camera": "small lateral slide",
+      "consistency": "material, texture, hardware, waistline"
+    },
+    {
+      "id": "shot_04",
+      "task": "side and back fit",
+      "framing": "medium full body",
+      "action": "controlled side or back three-quarter turn",
+      "camera": "slight follow pan",
+      "consistency": "side line, back line, hem"
+    },
+    {
+      "id": "shot_05",
+      "task": "closing product pose",
+      "framing": "full body to medium full body",
+      "action": "stop and hold a neutral pose",
+      "camera": "settle",
+      "consistency": "same outfit, clean final frame"
+    }
+  ],
+  "global_prompt_parts": {
+    "person": "Adult ecommerce fashion model, tasteful expression, natural posture.",
+    "garment": "Same product throughout the video. Preserve category, color, material, neckline, strap/sleeve, waistline, hem and pattern.",
+    "scene": "Clean ecommerce-friendly scene with readable product visibility.",
+    "avoid": "No logo, watermark, readable text, subtitle, sexualized pose, childish look, body exaggeration, garment drift, extra fingers or broken hands."
+  }
+}
+

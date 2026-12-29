@@ -1,0 +1,41 @@
+{
+  "id": "opc-womenswear-tryon-video-factory",
+  "name": "OPC 女装试穿带货视频工厂",
+  "packageName": "@ai-welopc/opc-womenswear-tryon-video-factory",
+  "version": "0.1.0",
+  "listedAt": "2026-05-25",
+  "category": "女装带货视频",
+  "installCommand": "npx @ai-welopc/cli add opc-womenswear-tryon-video-factory",
+  "directNpxCommand": "npx @ai-welopc/opc-womenswear-tryon-video-factory init ./projects/womenswear-tryon-video-case",
+  "summary": "从女装商品图、穿搭图、人物参考或走秀模板出发，拆解服装一致性、分镜、运镜、口播、BGM/SFX、复核与成本控制，生成可由 agent 复用的女装试穿带货视频工作区。",
+  "agentEntry": "scene-pack/AGENT_ENTRY.md",
+  "guide": "scene-pack/opc-womenswear-tryon-video-factory.md",
+  "skill": "skill/SKILL.md",
+  "folders": {
+    "prompts": "分镜、生图、生视频、音频、复核提示词",
+    "templates": "项目简报、参考图角色、分镜计划、成本账本",
+    "checklists": "脱敏、预检、视频 QA、平台风险、成本控制",
+    "scripts": "成本估算、脱敏审计、分镜提示词生成"
+  },
+  "commands": {
+    "init": "初始化女装试穿带货视频工作区",
+    "path": "输出场景包路径",
+    "--json": "输出 agent 可读取的文件清单",
+    "cost": "估算多镜头视频生成成本",
+    "audit": "扫描工作区中的敏感路径、密钥和任务 ID"
+  },
+  "outputs": [
+    "ai_video_project.yaml",
+    "reference_roles.yaml",
+    "multishot_plan.json",
+    "prompts/shot_*.txt",
+    "reviews/video_review.md",
+    "cost/cost_ledger.csv"
+  ],
+  "safetyBoundary": [
+    "不包含用户素材、真实人物图、任务 ID、Cookie、token 或 API Key",
+    "不承诺绕过平台审核或风控",
+    "不自动提交付费视频生成任务",
+    "公开交付前必须执行脱敏审计"
+  ]
+}
