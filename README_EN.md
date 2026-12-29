@@ -6,6 +6,12 @@
 
 [`@ai-welopc/opc-womenswear-tryon-video-factory@0.1.0`](https://www.npmjs.com/package/@ai-welopc/opc-womenswear-tryon-video-factory) · Node.js 18+ · [MIT](LICENSE) · [WelOPC](https://github.com/lowpoint01/welopc.com)
 
+A new camera angle can change the apparent neckline, color or waistline of a garment. Try-On Studio records product details separately from model and motion references, builds one text prompt per shot and lets a producer estimate costs before sending work to a video tool.
+
+> Local tools create project files, prompts and estimates. Rendering, voice work and editing require separate production tools.
+
+[Quick start](#quick-start) · [How it works](#how-it-works) · [Walkthrough](#walkthrough) · [Troubleshooting](#troubleshooting)
+
 ![Try-On Studio · cost](docs/readme/demo.gif)
 
 *Animated replay of local command output, with shortened paths and selected results.*
@@ -41,7 +47,51 @@ Use the WelOPC CLI for the guide and manifest only. Use the standalone commands 
 npx @ai-welopc/cli@0.1.4 add opc-womenswear-tryon-video-factory
 ```
 
+## How it works
 
+```mermaid
+flowchart LR
+  References --> Plan --> Prompts
+  Plan --> Estimate
+  Prompts --> Review
+```
+
+Use the product image to define the garment, an authorized adult reference for model direction and a motion reference for framing and rhythm. Separate them in `reference_roles.yaml` so a movement revision leaves the garment description intact.
+
+| Input | Decision | Used for |
+| --- | --- | --- |
+| `ai_video_project.yaml` | Selling point and aspect ratio | Acceptance criteria |
+| `reference_roles.yaml` | Features each reference may affect | Continuity review |
+| `multishot_plan.json` | `id`, `task`, `framing`, `action`, `camera`, `consistency` | One text file per shot |
+| `cost/cost_ledger.csv` | Generated duration and billed retries | Reconcile with provider billing |
+
+## Walkthrough
+
+### build five shot prompts
+
+After `init ./lookbook`, run this from the same parent directory. The first shot, `shot_01`, establishes the silhouette. For a front-fit shot, preserve color and neckline while changing the action and framing.
+
+```bash
+npx --package=@ai-welopc/opc-womenswear-tryon-video-factory@0.1.0 opc-womenswear-tryon-video-factory build-prompts ./lookbook/multishot_plan.json ./lookbook/prompts
+node -p "require('fs').readdirSync('./lookbook/prompts').filter(x=>x.endsWith('.txt')).length"
+```
+
+The bundled plan produces five text files. Review framing, camera movement and continuity in `prompts/shot_01.txt`. The [builder](scene-pack/scripts/build-shot-prompts.mjs) reads only the plan JSON. Copy relevant YAML decisions into `global_prompt_parts` or individual shots.
+
+## Budgeting for retries
+
+The [estimator](scene-pack/scripts/calc-seedance-cost.mjs) uses the following formula and the price you supply. It never looks up provider rates.
+
+```text
+tokens_per_clip = seconds × width × height × fps / 1024
+cost = tokens_per_clip × billable_clips × price_per_million / 1000000
+```
+
+With the demo settings, five successes and one free failure still cost RMB 19.872. Add `--failed-clips 1 --failed-charged` only if the failed attempt is billed. The estimate rises to RMB 23.8464.
+
+## Troubleshooting
+
+**Too few files?** Shots without an `id` are skipped. Duplicate IDs write to the same path. **Wrong duration?** The current builder uses fixed 9:16 and 3–4 second wording. Check the generated text if your production settings differ. Compare the [case study](scene-pack/examples/sanitized-womenswear-case.md) and [review sheet](scene-pack/checklists/video-review.md).
 
 ---
 
