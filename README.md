@@ -1,67 +1,52 @@
-# @ai-welopc/opc-womenswear-tryon-video-factory
+<h1 align="center"><img src="docs/readme/banner.svg" width="100%" alt="Try-On Studio"/></h1>
 
-女装试穿视频工作流，包含分镜提示、审核清单和成本估算工具。
+<p align="center"><b>简体中文</b>　 /　 <a href="README_EN.md">English</a></p>
 
-[npm · @ai-welopc/opc-womenswear-tryon-video-factory@0.1.0](https://www.npmjs.com/package/@ai-welopc/opc-womenswear-tryon-video-factory) · [MIT](LICENSE) · [WelOPC](https://github.com/lowpoint01/welopc.com)
+**把一条女装试穿视频拆成短镜头，锁定服装细节，并在生成之前估算预算。**
 
-本仓库以 npm 公开发行版 `0.1.0` 为起点。运行环境为 Node.js 18 或更高版本。
+[`@ai-welopc/opc-womenswear-tryon-video-factory@0.1.0`](https://www.npmjs.com/package/@ai-welopc/opc-womenswear-tryon-video-factory) · Node.js 18+ · [MIT](LICENSE) · [WelOPC](https://github.com/lowpoint01/welopc.com)
 
-WelOPC 女装试穿带货视频工程化场景包。用于把女装商品图、人物参考、穿搭图、走秀/开箱/卖点展示视频模板或客户 demo，拆成可复用的多镜头 AI 视频生产链路。
+![Try-On Studio · cost](docs/readme/demo.gif)
 
-这个包是脱敏沉淀版：不包含用户素材、真实人物图、API Key、Cookie、任务 ID、私有路径或第三方平台敏感名称。
+*根据本地命令的实际输出重排演示，路径已缩短，部分输出已省略。*
 
-## 安装
+## 快速开始
 
-通过 WelOPC CLI 接入：
-
-```bash
-npx @ai-welopc/cli add opc-womenswear-tryon-video-factory
-```
-
-直接初始化到项目：
+在空目录中试用，避免覆盖同名工作区文件。
 
 ```bash
-npx @ai-welopc/opc-womenswear-tryon-video-factory init ./projects/womenswear-tryon-video-case
+npx --yes --package=@ai-welopc/opc-womenswear-tryon-video-factory@0.1.0 opc-womenswear-tryon-video-factory cost --clips 5 --duration 4 --width 720 --height 1280 --fps 24 --price-rmb-per-mtoken 46
 ```
 
-查看场景包路径：
+示例按 5 段 × 4 秒、720 × 1280、24 fps 计算。共 432,000 tokens，按每百万 46 元估算为 **19.872 元**。这是输入单价下的算例，未提交付费任务。
+
+## 规划第一个镜头
 
 ```bash
-npx @ai-welopc/opc-womenswear-tryon-video-factory path
-npx @ai-welopc/opc-womenswear-tryon-video-factory --json
+npx --yes --package=@ai-welopc/opc-womenswear-tryon-video-factory@0.1.0 opc-womenswear-tryon-video-factory init ./lookbook
+npx --yes --package=@ai-welopc/opc-womenswear-tryon-video-factory@0.1.0 opc-womenswear-tryon-video-factory path
+npx --yes --package=@ai-welopc/opc-womenswear-tryon-video-factory@0.1.0 opc-womenswear-tryon-video-factory --json
+npx --yes --package=@ai-welopc/opc-womenswear-tryon-video-factory@0.1.0 opc-womenswear-tryon-video-factory audit ./lookbook
 ```
 
-估算视频生成成本：
+1. 在 [项目简报](scene-pack/templates/project-brief.yaml) 写下服装颜色、领口、腰线和下摆。用 [参考图角色表](scene-pack/templates/reference-roles.yaml) 标注每张授权图片的用途。
+2. 打开 [多镜头计划](scene-pack/templates/multishot-plan.json)，每个镜头只安排一个动作。建议每段 2–4 秒，口播和音效单独处理。
+3. 用 [成本账本](scene-pack/templates/cost-ledger.csv) 记录提交生成的时长，剪掉的片段也可能计费。交付前逐项完成 [检查清单](scene-pack/checklists)。
+
+[Agent entry](scene-pack/AGENT_ENTRY.md) · [Prompts](scene-pack/prompts) · [Skill](skill)
+
+通过 WelOPC CLI 只安装指南和清单，完整工作区使用上面的独立命令。
 
 ```bash
-npx @ai-welopc/opc-womenswear-tryon-video-factory cost --clips 5 --duration 4 --width 720 --height 1280 --fps 24 --price-rmb-per-mtoken 46
+npx @ai-welopc/cli@0.1.4 add opc-womenswear-tryon-video-factory
 ```
 
-脱敏审计：
+
+
+---
+
+从源码复现演示 · [bin/opc-womenswear-tryon-video-factory.js](bin/opc-womenswear-tryon-video-factory.js)
 
 ```bash
-npx @ai-welopc/opc-womenswear-tryon-video-factory audit ./projects/womenswear-tryon-video-case
+node bin/opc-womenswear-tryon-video-factory.js cost --clips 5 --duration 4 --width 720 --height 1280 --fps 24 --price-rmb-per-mtoken 46
 ```
-
-## 包含内容
-
-- `scene-pack/AGENT_ENTRY.md`：agent 首读入口。
-- `scene-pack/opc-womenswear-tryon-video-factory.md`：完整女装试穿带货视频工程化方法论。
-- `scene-pack/prompts/`：图片拆解、分镜、单镜头视频、音频、复核提示词。
-- `scene-pack/templates/`：项目简报、参考图角色、5 镜头计划、成本账本。
-- `scene-pack/checklists/`：脱敏、预检、视频质量、平台风险、成本控制清单。
-- `scene-pack/scripts/`：成本核算、脱敏审计、分镜提示词生成脚本。
-- `skill/`：Codex 可识别的 Skill 入口，方便 agent 自动触发。
-
-## 核心原则
-
-1. 先拆素材，再生成视频。
-2. 服装是最高优先级资产，颜色、品类、领口、肩带、腰线和下摆必须锁定。
-3. 单镜头只做一个动作，优先 2-4 秒短镜头再剪辑合成。
-4. 视频模型不直接承载全部工作，口播、BGM、SFX 分轨后期处理。
-5. 成本按提交到服务端的生成量计算，不按最终裁剪后的成片秒数计算。
-6. 不承诺绕过平台审核；通过低风险商品展示、脱敏参考图和复核清单降低返工。
-
-## 边界
-
-这个包只提供工程化模板、提示词结构、成本核算和脱敏审计。不自动提交付费视频任务，不存储密钥，不绕过风控，不发布未经授权的真实人物或品牌素材。
